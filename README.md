@@ -2,6 +2,8 @@
 
 <div align="center">
 
+<img src="dotapp.png" alt="Dot" width="240">
+
 **One wheel. One page. Your earbuds and everyday controls, together.**
 
 [Download Dot](https://github.com/K-Ananthamoorthy/Dot_app/releases/latest) ·

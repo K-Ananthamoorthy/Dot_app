@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">Dot reads the volume keys and earbud pinches, draws its wheel and swipes for you. It does not read your screen.</string>
+    <string name="widget_description">Your buds, the wheel, and pause or resume Dot.</string>
+</resources>

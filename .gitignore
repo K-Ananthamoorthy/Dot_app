@@ -1,0 +1,21 @@
+# Gradle & Kotlin caches
+.gradle/
+.kotlin/
+build/
+dist/
+*/build/
+
+# Local configuration & keys
+local.properties
+*.keystore
+*.jks
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

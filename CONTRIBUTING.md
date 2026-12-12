@@ -1,94 +1,89 @@
 # Contributing to Dot
 
-Thank you for helping improve Dot. Contributions are reviewed before they are merged or included in a public release.
+Thanks for being here. Dot is a small hobby project, so keep it relaxed: small changes are welcome, and so are questions.
 
-## Ways to contribute
+## Ways to help
 
-- fix a bug
-- improve Android or accessibility behavior
-- add support for another matching device
-- improve widgets or dot-matrix artwork
-- add tests
-- correct or expand documentation
+- **Test it** on your earbuds or phone and [report what happens](https://github.com/K-Ananthamoorthy/Dot_app/issues/new/choose).
+- **Fix a bug.**
+- **Add a device** (see below).
+- **Improve the words** in the app or these pages.
 
-## Before you start
+For a big change, please open an issue first so we can agree on it before you spend time.
 
-1. Search existing issues and pull requests to avoid duplicate work.
-2. Open an issue for a large feature or behavior change.
-3. Keep a pull request focused on one problem or feature.
-4. Do not include private keys, credentials, personal data, or unrelated generated files.
+## Build it
 
-## Fork and branch
+You need JDK 17 or newer and the Android SDK with API 36. Android Studio gives you both.
 
-```powershell
-git clone https://github.com/<your-user-name>/Dot_app.git
-cd Dot_app
-git remote add upstream https://github.com/K-Ananthamoorthy/Dot_app.git
-git fetch upstream
-git switch -c feature/my-change upstream/main
-```
-
-Use a descriptive branch name, for example:
-
-- `feature/add-device-support`
-- `fix/widget-refresh`
-- `docs/improve-installation`
-
-## Local setup
-
-Install Android Studio with an Android SDK for API 36, then open the repository. A physical Android 8.0+ device is recommended for Bluetooth, accessibility, volume-key, and gesture testing.
-
-Build the debug variant:
+1. Fork this repository on GitHub and clone your fork.
+2. Open the folder in Android Studio, or set `ANDROID_HOME` to your SDK.
+3. Build:
 
 ```powershell
-gradlew.bat assembleDebug
+.\gradlew.bat assembleDebug
 ```
 
-Run the app with:
+On macOS or Linux use `./gradlew assembleDebug`. The APK appears in `app/build/outputs/apk/debug/`.
 
-- the device's Bluetooth permissions
-- Accessibility enabled for Dot
-- notification permission when testing the foreground service
-- Bluetooth connected to a supported earbud or headphone
+Use a real phone. Earbuds, accessibility, volume buttons and swipes cannot be tested properly on an emulator.
 
-Do not assume hardware behavior is available on an emulator.
+If you already have the released Dot installed, uninstall it before installing your own build. Android will not update an app signed with a different key.
 
-## Before opening a pull request
+## Where things are
 
-- run the smallest relevant build or test
-- test hardware behavior on a real device when affected
-- preserve the existing Material-free, dot-matrix interface style
-- document newly requested permissions or public behavior
-- keep Kotlin and XML formatted consistently with nearby code
-- update the README or menu text when a user-facing feature changes
+All code is in `app/src/main/java/dev/fun/dot/`.
 
-For the common full build:
+| File | What it does |
+| --- | --- |
+| `MainActivity.kt` | The main screen and setup |
+| `DotService.kt` | Volume buttons, dial turns, swipes, the wheel |
+| `BudsService.kt` | Presses, notification, background work |
+| `BudsLink.kt` | Battery readings over Bluetooth |
+| `Products.kt` | Which devices are recognised, and their pictures |
+| `Overlays.kt` | The wheel |
+| `Dots.kt`, `Art.kt` | Dot-matrix lettering and artwork |
+| `Drawer.kt`, `Popup.kt` | Menu and pop-ups |
+| `DotWidget.kt` | Home screen widgets |
+
+## Add a device
+
+1. Add pictures to `app/src/main/res/drawable-nodpi/`. Use only pictures you have the right to share.
+2. Add a `Product` in `Products.kt`. Its key is the Bluetooth name in lower case without spaces or brackets. A longer key must come before any shorter key inside it.
+3. Test on the real device and say which one in your pull request.
+
+## Keep it Dot
+
+- Quiet and minimal: black, white, one red dot. No cards or clutter.
+- Plain words that a first-time user understands.
+- No internet permission, ads or tracking.
+- Ask for a new permission only if a feature cannot work without it, and explain why.
+
+## Send your change
+
+1. Work on a branch, such as `fix/widget-refresh`.
+2. Keep one pull request to one thing.
+3. Say what you changed, what you tested, and on which phone and earbuds. Add a screenshot if the look changed.
+
+Never commit signing keys, `keystore.properties`, `local.properties` or anything personal.
+
+By contributing, you agree that your work is shared under the [MIT License](LICENSE).
+
+## For the maintainer: making a release
+
+1. In `app/build.gradle.kts`, raise `versionCode` by one and set `versionName`.
+2. Sign with the release key, not the debug key. Create it once, keep a backup, and never commit it. Then add `keystore.properties` in the project root:
+
+```properties
+storeFile=dot-release.jks
+storePassword=...
+keyAlias=dot
+keyPassword=...
+```
+
+3. Build `dist/Dot.apk`:
 
 ```powershell
-gradlew.bat assembleDebug
+.\gradlew.bat dotApk
 ```
 
-## Opening the pull request
-
-Push your branch to your fork and open a pull request to `main`.
-
-Include:
-
-- a short summary of the change
-- the issue it fixes, if any
-- what you tested
-- Android version and device model used
-- screenshots or a video for interface changes
-
-The maintainer may request changes or ask for additional testing. Approval does not guarantee immediate inclusion in a published app release.
-
-## Reporting bugs
-
-Open an issue and include:
-
-- Dot version
-- Android version
-- phone and device model
-- steps to reproduce
-- expected and actual behavior
-- relevant logs or screenshots, with private information removed
+4. Create a GitHub release and attach `Dot.apk`. Keep that exact name, because the download link in the README points to it.

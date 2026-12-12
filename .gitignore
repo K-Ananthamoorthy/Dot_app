@@ -1,21 +1,26 @@
-# Gradle & Kotlin caches
+# Build output
+build/
+*/build/
+dist/
+*.apk
+*.aab
+
+# Gradle and Kotlin caches
 .gradle/
 .kotlin/
-build/
-dist/
-*/build/
 
-# Local configuration & keys
+# Your own machine and signing keys: never commit these
 local.properties
+keystore.properties
 *.keystore
 *.jks
+*.p12
 
-# IDE & OS files
-.vscode/
+# IDE and OS files
 .idea/
+.vscode/
 *.iml
 .DS_Store
 Thumbs.db
 
-# Logs
 *.log

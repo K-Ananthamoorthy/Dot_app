@@ -1,138 +1,84 @@
-# Dot
-
 <div align="center">
 
 <img src="dotapp.png" alt="Dot" width="240">
 
-**One wheel. One page. Your earbuds and everyday controls, together.**
+**One wheel for your earbuds and your phone.**
 
-[Download Dot](https://github.com/K-Ananthamoorthy/Dot_app/releases/latest) ·
-[Report a bug](https://github.com/K-Ananthamoorthy/Dot_app/issues/new) ·
-[Request a feature](https://github.com/K-Ananthamoorthy/Dot_app/issues/new)
+### [⬇ Download Dot.apk](https://github.com/K-Ananthamoorthy/Dot_app/releases/latest/download/Dot.apk)
 
-![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-native-7F52FF?logo=kotlin&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+Free and open source · Android 8.0 or newer · No internet permission
 
 </div>
 
-Dot is a fast, focused Android companion for selected Nothing and CMF audio devices. It combines live earbud information, compact widgets, music controls, scrolling, swipes, and the camera torch behind a single dot-matrix interface.
+## What is Dot?
 
-> [!NOTE]
-> Dot is a community project and is not affiliated with, endorsed by, or supported by Nothing or CMF.
+Nothing and CMF earbuds have a dial on the case, and headphones have a roller. Dot lets you do more with it: scroll through reels, swipe through photos, switch on the torch, and see your battery at a glance.
 
-## Features
+I built it for myself and it turned out to be fun, so here it is.
 
-- **Live earbud status** - view left, right, and case battery information when supported
-- **Four app control modes** - Music, Scroll, Swipe, and Torch
-- **Earbud dial support** - use pinches or dial/roller input to control Dot
-- **Volume-key controls** - optionally turn the phone's volume keys into a Dot control dial
-- **Compact Android widgets** - wide and square widgets keep essential information visible
-- **Hands-free wheel** - turn or press the dial to move through tools and select actions
-- **Dot-matrix interface** - custom-drawn, animated typography and controls
-- **Pause and resume** - temporarily stop Dot from intercepting key, pinch, or gesture input
+> Dot is a hobby project. It is not made, approved or supported by Nothing or CMF.
 
-## Compatible audio
+## What you can do
 
-Dot includes a picture and Bluetooth battery-link mapping for these named devices:
+| Mode | Turn the dial | Press three times |
+| --- | --- | --- |
+| **Music** (normal) | Volume | Previous track |
+| **Scroll** | Next / previous, up and down | Open the wheel |
+| **Swipe** | Next / previous, side to side | Open the wheel |
 
-- Nothing Ear / Ear (2024) and supported Earbuds variants
-- CMF Headphone 1
-- CMF Headphone A
-- CMF Headphone Pro
+Press once to play or pause, and twice for the next track, in every mode. **Torch** is a switch on the wheel: it turns the light on or off and leaves your mode as it was.
 
-Device names are matched automatically, so the exact Bluetooth name may vary by firmware or region. Battery details depend on what the paired device reports; Dot only requests and displays battery information.
+Inside the wheel, turn the dial (or press twice or three times) to move, and press once to pick.
 
-## Installation
+In Music mode, change mode in the app or with the Wheel button in the notification.
 
-### Recommended
+**Volume buttons (optional, off by default).** Turn them on in the menu, then hold volume up to open the wheel or pick, tap to move or scroll, and hold volume down to go back.
 
-1. Open the [latest release](https://github.com/K-Ananthamoorthy/Dot_app/releases/latest).
-2. Download `Dot-1.1.apk` (or the latest APK listed there).
-3. Allow installation from your browser or file manager if Android asks.
-4. Install Dot and open it.
+There is also a large and a square home screen widget, and a button to pause Dot whenever you want your phone to behave as usual.
 
-### Build from source
+## Which earbuds work?
 
-Requirements:
-
-- Android Studio or an Android SDK compatible with API 36
-- JDK 17 or newer
-- Android device or emulator running Android 8.0 (API 26) or newer
-
-```powershell
-git clone https://github.com/K-Ananthamoorthy/Dot_app.git
-cd Dot_app
-gradlew.bat assembleDebug
-```
-
-The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Permissions
-
-Dot requests only the permissions needed for its features:
-
-| Permission | Purpose |
+| Device | Status |
 | --- | --- |
-| Accessibility | Reads hardware key events and dispatches scroll/swipe gestures |
-| Bluetooth | Finds paired earbuds and reads the battery serial channel |
-| Notifications | Shows persistent controls and background status |
-| Camera | Controls the flash torch in Torch mode |
-| Foreground service | Keeps earbud and media controls available in the background |
+| CMF Buds Pro 2 | Tested |
+| Nothing Headphone (1) and (1) Pro, Nothing Headphone (a), CMF Headphone Pro | Recognised, not tested yet |
 
-The accessibility service is used for hardware controls and gestures. Dot does not retrieve or upload your screen content.
+Dot has so far been tested on one Samsung phone with CMF Buds Pro 2. If you try it on anything else, please [tell me how it went](https://github.com/K-Ananthamoorthy/Dot_app/issues/new/choose), working or not.
 
-## Controls
+## Install
 
-| Input | Action |
+1. On your phone, download **[Dot.apk](https://github.com/K-Ananthamoorthy/Dot_app/releases/latest/download/Dot.apk)**.
+2. Open the file. If Android asks, allow your browser or file manager to install apps.
+3. Android may warn you because the app is not from the Play Store. Only continue if you downloaded it from this page.
+4. Open Dot and follow the **Allow** button at the bottom until it goes away.
+
+**Accessibility switch greyed out?** Android does this to apps installed from a file. Open App info for Dot, tap the three dots and choose **Allow restricted settings**.
+
+Some work phones block apps from outside the Play Store. Please respect your company's rules.
+
+## What Dot asks for, and why
+
+| Permission | Why |
 | --- | --- |
-| One earbud pinch | Use the selected tool or music control |
-| Three earbud pinches | Open the tool wheel, except in Music mode |
-| Volume up/down | Move through the wheel or scroll, when key controls are enabled |
-| Hold volume up | Open the wheel or select the highlighted tool |
-| Hold volume down | Close the wheel or return to Music |
-| Tap DOT | Open the main menu |
+| Accessibility | Draws the wheel, swipes for you and listens for the volume buttons. It cannot read what is on your screen. |
+| Notification access | Lets your presses keep controlling your music player. Dot does not read your notifications. |
+| Notifications | Shows the current mode, with Wheel and pause buttons. |
+| Nearby devices | Finds your paired earbuds and reads their battery level. |
 
-Controls can be enabled or paused from Dot's in-app menu.
+Dot has no internet permission, so it cannot send anything anywhere. You do not need to take my word for it: the [manifest](app/src/main/AndroidManifest.xml) and the code are all here.
 
-## Project structure
+## Good to know
 
-```text
-app/src/main/java/dev/fun/dot/
-├── MainActivity.kt       # Main interface and in-app setup
-├── DotService.kt         # Accessibility, volume keys, gestures, and wheel
-├── BudsService.kt        # Foreground earbud and media service
-├── BudsLink.kt           # Bluetooth battery protocol
-├── Products.kt           # Device names and matching artwork
-├── Dots.kt               # Dot-matrix typography and meters
-├── Drawer.kt / Popup.kt  # Menu and permission surfaces
-├── Overlays.kt           # Tool wheel and animations
-└── DotWidget.kt          # Android home-screen widgets
-```
+- While Dot listens for your presses, it keeps a silent audio track running in the background.
+- In Scroll and Swipe, Android's volume bar can flash briefly when you turn the dial.
+- Battery levels depend on what your device reports.
 
-## Contributing
+## Help make it better
 
-Contributions are welcome. Contributors should create a feature branch in their fork and open a pull request against `main`; reviewed work can then be published to the app and new releases.
+You do not have to write code. Testing Dot on your earbuds and reporting what happens is just as useful. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
-Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md). Useful contributions include:
+## Licence
 
-- bug fixes and reliability improvements
-- support for additional devices or firmware variants
-- widget and accessibility improvements
-- tests and documentation
-- UI polish that preserves the existing dot-matrix style
+The code is under the [MIT License](LICENSE).
 
-Please do not commit signing keys, `local.properties`, generated build output, credentials, or private device information.
-
-## Building and release
-
-```powershell
-gradlew.bat assembleDebug
-gradlew.bat assembleRelease
-```
-
-The release build is currently signed with the Android debug key for local and update-compatible builds. A production release should use a separately managed release keystore and credentials that are never committed to the repository.
-
-## License
-
-Dot is licensed under the [MIT License](LICENSE).
+The licence does **not** cover the product pictures in `app/src/main/res/drawable-nodpi/`. Those, and the names Nothing and CMF, belong to Nothing Technology. They are used here only to show which device you have connected.

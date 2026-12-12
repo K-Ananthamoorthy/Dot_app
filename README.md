@@ -87,4 +87,4 @@ You do not have to write code. Testing Dot on your earbuds and reporting what ha
 
 The code is under the [MIT License](LICENSE).
 
-The licence does **not** cover the product pictures in `app/src/main/res/drawable-nodpi/`. Those, and the names Nothing and CMF, belong to Nothing Technology. They are used here only to show which device you have connected.
+**Product pictures © Nothing Technology.** The MIT License does not cover the product pictures in `app/src/main/res/drawable-nodpi/`, including where they appear in screenshots. They, and the names Nothing and CMF, belong to Nothing Technology and are used here only to show which device you have connected.

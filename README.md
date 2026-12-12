@@ -10,6 +10,12 @@ Free and open source · Android 8.0 or newer · No internet permission
 
 </div>
 
+<div align="center">
+<img src="screenshots/home.png" alt="Dot main screen" width="260">
+<img src="screenshots/wheel.png" alt="The mode wheel" width="260">
+<img src="screenshots/menu.png" alt="Menu and permissions" width="260">
+</div>
+
 ## What is Dot?
 
 Nothing and CMF earbuds have a dial on the case, and headphones have a roller. Dot lets you do more with it: scroll through reels, swipe through photos, switch on the torch, and see your battery at a glance.
